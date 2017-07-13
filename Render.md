@@ -1,0 +1,32 @@
+# Render
+
+Render is a Futils providing easy rendering from NCurses to Ogre3D.
+Using Futils::Render allows you to quickly output to the screen without any knowledge of the core fundamentals of each library it can use.
+
+## Overview
+
+Here is the main interface. For detailed informations, see documentation below.
+
+```c++
+class IRender
+{
+public:
+    virtual ~IRender() {}
+    
+    virtual void                        quickStart();
+    virtual std::unique_ptr<IWindow>    requireModuleWindow();
+    virtual std::unique_ptr<ISound>     requireModuleSound();
+    virtual std::unique_ptr<IGui>       requireModuleGui();
+    virtual std::unique_ptr<IUserInput> requireModuleUserInput();
+    virtual std::unique_ptr<IConfig>    requireModuleConfig();
+    virtual std::unique_ptr<IScene>     requireModuleScene();
+    virtual std::unique_ptr<IConsole>   requireModuleConsole();
+    virtual void                        shutdown();  
+};
+```
+
+As you can see, the interface gives you ownership of the required modules. You do not need to delete them as they are held in smart pointers. The choice is to divide the interface in different modules each specialised in one aspect of a graphical program (Window, sound, gui, inputs...).
+
+## Modules
+
+### Window
