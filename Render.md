@@ -30,3 +30,24 @@ As you can see, the interface gives you ownership of the required modules. You d
 ## Modules
 
 ### Window
+
+The Window Module allows you to open and close windows. All libraries are multi-window (even that damned NCurses, it will open a new term).
+
+```c++
+class IWindow()
+{
+    public:
+    virtual ~IWindow() {}
+    
+    virtual void                open() = 0;
+    virtual void                close();
+    virtual void                setWidth();
+    virtual void                setHeight();
+    virtual void                setName();
+    virtual int                 getWidth();
+    virtual int                 getHeight();
+    virtual std::string const   &getName() const;
+    virtual void                setRefreshRate(futils::Range);
+    virtual futils::Range const &getRefreshRate();
+};
+```
