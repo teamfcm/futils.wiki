@@ -62,12 +62,12 @@ class ISound()
     public:
     virtual ~ISound() {}
     
-    virtual void                play(std::string const &label) = 0;
-    virtual void                stopAll();
-    virtual void                stop(std::string const &label);
-    virtual void                registerSound(std::string const &label, std::string const &file);
-    virtual void                unregisterSound(std::string const &label);
-    virtual void                unregisterAll();
-    virtual void                loop(std::string const &label, int times = -1);
+    virtual void       play(std::string const &label) = 0;
+    virtual void       stopAll();
+    virtual void       stop(std::string const &label);
+    virtual void       registerSound(std::string const &label, std::string const &file);
+    virtual void       unregisterSound(std::string const &label);
+    virtual void       unregisterAll();
+    virtual void       loop(std::string const &label, int times = -1);
 };
 ```
